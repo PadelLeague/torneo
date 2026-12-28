@@ -1,6 +1,6 @@
 # Torneo a coppie
 
-Tabellone da 8 a 16 giocatori su due campi: le coppie ruotano a ogni turno, si segnano i game e la classifica individuale si aggiorna da sola. I nomi si cambiano dalla pagina, nella sezione Nomi.
+Tabellone da 4 a 16 giocatori e da 1 a 3 campi: le coppie ruotano a ogni turno, si segnano i game e la classifica individuale si aggiorna da sola. I nomi si cambiano dalla pagina, nella sezione Nomi.
 
 ## Pubblicare la pagina
 
