@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "torneo": {
+      ".read": true,
+      "players": {
+        "$p": {
+          ".write": true,
+          ".validate": "$p.matches(/^p[0-9]$/)",
+          "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "$altro": { ".validate": false }
+        }
+      },
+      "matches": {
+        "$m": {
+          ".write": true,
+          ".validate": "$m.matches(/^m(9|10)-(f|[0-9]-[01])$/)",
+          "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99" },
+          "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99" },
+          "t": { "$i": { ".validate": "$i.matches(/^[0-3]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 9" } },
+          "$altro": { ".validate": false }
+        }
+      },
+      "settings": {
+        "main": {
+          ".write": true,
+          "mode": { ".validate": "newData.val() === 9 || newData.val() === 10" },
+          "$altro": { ".validate": false }
+        }
+      }
+    }
+  }
+}
