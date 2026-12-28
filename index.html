@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Torneo a coppie</title>
-<meta name="description" content="Tabellone di un torneo amichevole dove vince l’amicizia (cit. Sara F.) 👧🏆">
+<meta name="description" content="Tabellone di un torneo amichevole dove vince l’amicizia (cit. Sara F.)">
 <meta property="og:title" content="Torneo a coppie">
-<meta property="og:description" content="Tabellone di un torneo amichevole dove vince l’amicizia (cit. Sara F.) 👧🏆">
+<meta property="og:description" content="Tabellone di un torneo amichevole dove vince l’amicizia (cit. Sara F.)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006633'/%3E%3Cpath d='M6 8h20v16H6zM16 5v22' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#00401f"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,7 +95,6 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}h1{font-style:italic;font-weight:
 .stats strong,.sc output,td:nth-child(3){font-weight:700;font-style:italic}
 .court{background:repeating-linear-gradient(90deg,#1f7340 0 26px,#1a6638 26px 52px)}
 .round.done .court{background:#4c6b59}
-.mas{font-style:normal;letter-spacing:0;white-space:nowrap;display:inline-block}
 #ct{margin-top:22px}#segc{grid-template-columns:repeat(3,1fr)}
 .seg button[aria-pressed=true],nav button[aria-current=true]{background:#cae86b;color:#10231a}
 .rh b{background:#cae86b;color:#10231a}
@@ -105,7 +104,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}h1{font-style:italic;font-weight:
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div id="deco" aria-hidden="true"><svg viewBox="0 0 400 200"><g transform="rotate(-14 200 100)"><path d="M20 10h360v180H20zM200 0v200M90 10v180M310 10v180M90 100h220"/></g></svg></div><div><h1>Torneo a coppie <span class="mas" aria-hidden="true">👧🏆</span></h1><p id="sub"></p><button id="sync" title="Aggiorna adesso"></button></div><div class="stats"><div class="card"><div><span>Partite</span><strong id="pct">–</strong></div><div class="prog"><i id="bar"></i></div></div><div class="card"><span>In testa</span><div><strong id="lead">–</strong><span id="leadp"></span></div></div></div></header>
+<header><div id="deco" aria-hidden="true"><svg viewBox="0 0 400 200"><g transform="rotate(-14 200 100)"><path d="M20 10h360v180H20zM200 0v200M90 10v180M310 10v180M90 100h220"/></g></svg></div><div><h1>Torneo a coppie</h1><p id="sub"></p><button id="sync" title="Aggiorna adesso"></button></div><div class="stats"><div class="card"><div><span>Partite</span><strong id="pct">–</strong></div><div class="prog"><i id="bar"></i></div></div><div class="card"><span>In testa</span><div><strong id="lead">–</strong><span id="leadp"></span></div></div></div></header>
 <nav aria-label="Sezioni"><button data-v="turni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18M7 5v14M17 5v14M7 12h10"/></svg>Turni</button><button data-v="classifica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5"/></svg>Classifica</button><button data-v="nomi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></svg>Nomi</button></nav>
 <main>
 <p id="msg" role="status">Carico i dati del torneo…</p>
