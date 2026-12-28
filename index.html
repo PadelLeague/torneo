@@ -2,15 +2,16 @@
 <html lang="it"><head><meta charset="utf-8">
 <title>Torneo a coppie</title>
 <meta name="description" content="Tabellone di un torneo a coppie che ruotano, con classifica dal vivo.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f62bd'/%3E%3Cpath d='M6 8h20v16H6zM16 5v22' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#23468f"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--g1:light-dark(#5b708c,#1d2835);--g2:light-dark(#8798ad,#10171f);--card:light-dark(#f3f3f3,#202b38);--in:light-dark(#fff,#2b3846);--ink:light-dark(#14181f,#f1f4f8);--dim:light-dark(#5a626d,#aeb9c6);--line:light-dark(#dddfe2,#3a4857);--red:light-dark(#b5161b,#ff6b6b);--fade:light-dark(#b5161b26,#ff6b6b40);--court:#566d92}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--g1:#23468f;--g2:#86a8dc;--card:#f7f8fb;--in:#fff;--ink:#101a2e;--dim:#546079;--line:#d8deea;--red:#d3172b;--fade:#d3172b33;--court:#2f62bd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px;background:var(--g2)}
-body{margin:0;min-height:100vh;background:linear-gradient(var(--g1),var(--g2) 900px);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--g1),#3f6fc0 420px,var(--g2) 1100px);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 header,main{max-width:1240px;margin:auto;padding-inline:16px}
 header{color:#fff;padding-block:26px 18px;display:grid;gap:18px}
 h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:0}
@@ -24,25 +25,26 @@ p{margin:6px 0;max-width:65ch}
 .stats strong{display:block;font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
 .stats #lead{font-size:28px}
 .prog{height:30px;border-radius:8px;background:var(--in);overflow:hidden}
-.prog i{display:block;height:100%;width:0;border-radius:8px;background:repeating-linear-gradient(135deg,#b5161b 0 4px,#d4575b 4px 6px);transition:width .4s}
+.prog i{display:block;height:100%;width:0;border-radius:8px;background:repeating-linear-gradient(135deg,#d3172b 0 4px,#ef6b78 4px 6px);transition:width .4s}
 button,input{font:inherit;color:inherit}
 button{min-height:46px;border:0;border-radius:15px;cursor:pointer;font-weight:500;padding:0 18px;touch-action:manipulation}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));display:flex;gap:4px;padding:6px;border-radius:24px;background:#18202bf2;color:#fff;box-shadow:0 10px 30px #0005}
+nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));display:flex;gap:4px;padding:6px;border-radius:24px;background:#101a2ef5;color:#fff;box-shadow:0 10px 30px #0005}
 nav button{flex:1;background:none;padding:6px 4px;border-radius:18px;font-size:14px;display:grid;justify-items:center;gap:2px}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=true]{background:#fff;color:#14181f}
+nav button[aria-current=true]{background:#fff;color:#101a2e}
 main{padding-bottom:120px;display:grid;gap:10px;align-items:start}
 section{display:none}
 main[data-v=turni] #v-turni,main[data-v=classifica] #v-classifica,main[data-v=nomi] #v-nomi{display:grid;gap:10px}
-#msg{margin:0;padding:13px 18px;background:#fff;color:#14181f;border-radius:18px;max-width:none}
-.act{background:#b5161b;color:#fff}.plain{background:var(--in);border:1px solid var(--line)}
+#msg{margin:0;padding:13px 18px;background:#fff;color:#101a2e;border-radius:18px;max-width:none}
+.act{background:#d3172b;color:#fff}.plain{background:var(--in);border:1px solid var(--line)}
 #go{background:#ffffff2e;color:#fff;width:100%;border-radius:18px}
+#fnote:empty,#kmsg:empty,#leadp:empty{display:none}
 #rounds{display:grid;gap:10px}
 .rh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:14px}
 .rh span{color:var(--dim)}.rh>span{flex-basis:100%}
-.rh b{background:#b5161b;color:#fff;border-radius:20px;padding:2px 12px;font-weight:500;font-size:14px}
+.rh b{background:#d3172b;color:#fff;border-radius:20px;padding:2px 12px;font-weight:500;font-size:14px}
 .courts{display:grid;gap:10px}
 .court{background:var(--court);color:#fff;border-radius:18px;padding:10px;max-width:600px}
 .in{position:relative;border:1.5px solid #ffffffa6;border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -52,7 +54,7 @@ main[data-v=turni] #v-turni,main[data-v=classifica] #v-classifica,main[data-v=no
 .sc{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-top:12px}
 .sc button{min-height:44px;background:#ffffff2b;padding:0;font-size:24px;line-height:1;border-radius:14px}
 .sc output{font-size:38px;line-height:46px;letter-spacing:-.03em;justify-self:center;min-width:42px;border-radius:14px}
-.win output{background:#fff;color:#b5161b}
+.win output{background:#fff;color:#d3172b}
 .ro .sc{grid-template-columns:1fr}.ro .sc button{display:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}
 th{font-weight:400;color:var(--dim);font-size:14px}
@@ -63,46 +65,69 @@ td:nth-child(3){font-size:24px;letter-spacing:-.02em}
 td:nth-child(n+4){color:var(--dim)}
 td:first-child,th:first-child{text-align:center;width:38px;padding-left:0}
 td i{font-style:normal;font-weight:500;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--in)}
-.top td:first-child i{background:#b5161b;color:#fff}
+.top td:first-child i{background:#d3172b;color:#fff}
 .bar{height:11px;margin-top:5px;border-right:2px solid var(--red);background:linear-gradient(90deg,transparent,var(--fade))}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 #names{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:16px}
 #names label{display:grid;grid-template-columns:30px 1fr;align-items:center;color:var(--dim)}
 input{height:50px;width:100%;border:1px solid var(--line);border-radius:15px;background:var(--in);padding:0 14px;color:var(--ink);font-weight:500}
-.seg button{flex:1}.seg button[aria-pressed=true]{background:#14181f;color:#fff}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:8px;margin-top:14px}.seg button{padding:0}.seg button[aria-pressed=true]{background:#101a2e;color:#fff}
 #fcourt{margin-top:14px}
 @media(min-width:760px){header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.courts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1040px){
 main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 #msg{grid-column:1/-1}
 main[data-v=classifica] #v-turni,main #v-classifica{display:grid!important;gap:10px}
-#v-turni,#v-nomi{grid-column:1}#v-classifica{grid-column:2;position:sticky;top:16px}
+#msg{grid-row:1}#v-turni,#v-nomi{grid-column:1;grid-row:2}#v-classifica{grid-column:2;grid-row:2;position:sticky;top:16px}
 nav{width:280px}nav [data-v=classifica]{display:none}}
-@media(max-width:520px){.round,#final{padding:18px 13px 13px}.round .rh,#final>h2,#final>p{padding-inline:6px}.court{padding:6px}.side{padding:12px 5px 8px}.sc output{font-size:34px;min-width:36px}}
+@media(max-width:520px){.stats .card strong#lead{font-size:21px}.round,#final{padding:18px 13px 13px}.round .rh,#final>h2,#final>p{padding-inline:6px}.court{padding:6px}.side{padding:12px 5px 8px}.sc output{font-size:34px;min-width:36px}}
+header{position:relative}header>*{position:relative}
+#deco{position:absolute;inset:0 0 auto auto;width:min(620px,100%);height:100%;overflow:hidden;opacity:.13;pointer-events:none}
+#deco svg{position:absolute;right:-40px;top:-30px;width:620px;fill:none;stroke:#fff;stroke-width:3}
+#sync{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:8px;padding:0 14px;border-radius:20px;background:#ffffff2b;color:#fff;font-size:15px}
+#sync::before{content:"";width:9px;height:9px;border-radius:50%;background:#7df0a8;flex:none}
+#sync.warn::before{background:#ffc94d}
+.card{box-shadow:0 8px 24px #10204a24}
+.round.live{box-shadow:0 0 0 3px var(--red),0 10px 30px #10204a40}
+.round.done .court{background:#5673a8}
+.rh h3{font-weight:600}.stats #lead{color:var(--red)}
+.top td:first-child i{background:#101a2e;color:#fff}.top.first td:first-child i{background:var(--red)}
+#key{margin-top:12px}#kmsg{color:var(--red);font-weight:500}ol{padding-left:20px;margin:10px 0;color:var(--dim)}ol a{color:#1f4fae}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><h1>Torneo a coppie</h1><p id="sub"></p></div><div class="stats"><div class="card"><div><span>Completato</span><strong id="pct">0%</strong></div><div class="prog"><i id="bar"></i></div></div><div class="card"><span>In testa</span><div><strong id="lead">–</strong><span id="leadp"></span></div></div></div></header>
+<header><div id="deco" aria-hidden="true"><svg viewBox="0 0 400 200"><g transform="rotate(-14 200 100)"><path d="M20 10h360v180H20zM200 0v200M90 10v180M310 10v180M90 100h220"/></g></svg></div><div><h1>Torneo a coppie</h1><p id="sub"></p><button id="sync" title="Aggiorna adesso"></button></div><div class="stats"><div class="card"><div><span>Partite</span><strong id="pct">–</strong></div><div class="prog"><i id="bar"></i></div></div><div class="card"><span>In testa</span><div><strong id="lead">–</strong><span id="leadp"></span></div></div></div></header>
 <nav aria-label="Sezioni"><button data-v="turni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18M7 5v14M17 5v14M7 12h10"/></svg>Turni</button><button data-v="classifica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5"/></svg>Classifica</button><button data-v="nomi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></svg>Nomi</button></nav>
 <main>
 <p id="msg" role="status">Carico i dati del torneo…</p>
-<section id="v-turni"><button id="go" class="act">Vai al turno in corso</button><div id="rounds"></div>
-<div id="final" class="card"><h2>Finale</h2><p id="fnote"></p><div id="fcourt"></div><div class="row"><button id="lock" class="act edit"></button></div></div></section>
+<section id="v-turni"><button id="go" class="act">Turno in corso</button><div id="rounds"></div>
+<div id="final" class="card"><h2 id="ftime"></h2><p id="fnote"></p><div id="fcourt"></div><div class="row"><button id="lock" class="act edit"></button></div></div></section>
 <section id="v-classifica"><div class="card"><h2>Classifica</h2><table><thead><tr><th>Pos.</th><th>Giocatore</th><th>Game</th><th>Diff.</th><th>Partite</th></tr></thead><tbody id="rank"></tbody></table>
-<p>A pari game conta la differenza game, poi lo scontro diretto. I primi quattro vanno in finale.</p>
 <div class="row"><button id="copy" class="act">Copia classifica</button></div></div></section>
-<section id="v-nomi"><div class="card"><h2>Giocatori</h2><p>Cambia un nome e si aggiorna ovunque. Chi subentra eredita turni e punti di chi sostituisce.</p><div id="names"></div></div>
-<div class="edit card"><h3>Quanti siete?</h3><p>I due calendari sono diversi: decidi prima di iniziare. I risultati dell'altro restano salvati.</p><div class="row seg"><button class="plain" data-m="9">In 9</button><button class="plain" data-m="10">In 10</button></div></div>
-<div class="edit card"><h3>Ricomincia</h3><p>Cancella i risultati di questo calendario. I nomi restano.</p><div class="row"><button id="reset" class="plain">Azzera risultati</button></div></div></section>
+<section id="v-nomi"><div class="edit card"><h2>Quanti siete?</h2><div class="seg" id="seg"></div></div>
+<div class="card"><h2>Giocatori</h2><div id="names"></div></div>
+<div class="edit card"><div><button id="reset" class="plain">Azzera risultati</button></div></div><details class="card" id="gh"><summary>Chi segna i punti</summary>
+<div id="kin"><ol><li>Crea una chiave su <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, Fine-grained token</a>.</li><li>Scegli solo la repository <b>torneo</b> e una scadenza breve.</li><li>Tra i permessi imposta <b>Contents: Read and write</b>.</li></ol>
+<form id="kform"><input id="key" type="password" autocomplete="off" aria-label="Chiave GitHub" placeholder="Incolla qui la chiave"><div class="row"><button class="act" id="kgo">Collega</button></div></form></div>
+<div id="kout"><div class="row"><button class="plain" id="koff">Scollega</button></div></div>
+<p id="kmsg" role="status"></p></details></section>
 </main>
-<script src="config.js"></script>
-<script src="dati.js"></script>
+<script src="config.js?v=3"></script>
+<script src="dati.js?v=3"></script>
 <script>
 {
-// Ogni partita: "coppia coppia"; le cifre sono i numeri dei giocatori (0-9)
+// Ogni partita: "coppia coppia"; ogni carattere è un giocatore (0-9, poi a-f)
 const CAL={
-9:{step:14,play:12,fin:'17:16',r:['12 36|48 57','20 47|56 38','01 58|37 46','45 60|72 81','53 71|80 62','34 82|61 70','78 03|15 24','86 14|23 05','67 25|04 13']},
-10:{step:13,play:11,fin:'17:20',r:['38 02|67 54','86 93|05 14','13 84|07 92','10 96|72 43','37 16|40 85','42 60|98 57','91 74|63 25','71 80|95 32','56 87|21 49','81 26|35 90']}};
-for(const c of Object.values(CAL))c.g=c.r.map(x=>x.split('|').map(m=>m.split(' ').map(t=>[...t].map(Number))));
+8:{step:18,play:16,r:['20 73|65 41','16 72|54 30','53 76|21 04','31 74|06 52','05 71|43 26','64 70|32 15','42 75|10 63']},
+9:{step:14,play:12,r:['12 36|48 57','20 47|56 38','01 58|37 46','45 60|72 81','53 71|80 62','34 82|61 70','78 03|15 24','86 14|23 05','67 25|04 13']},
+10:{step:13,play:11,r:['38 02|67 54','86 93|05 14','13 84|07 92','10 96|72 43','37 16|40 85','42 60|98 57','91 74|63 25','71 80|95 32','56 87|21 49','81 26|35 90']},
+11:{step:12,play:10,r:['0a 96|82 35','76 52|49 a1','54 30|27 8a','43 2a|16 79','32 19|05 68','21 08|a4 57','10 a7|93 46','87 63|5a 02','98 74|60 13','a9 85|71 24','65 41|38 90']},
+12:{step:14,play:12,r:['43 8b|06 71','79 54|2a b3','6a 14|82 05','7b 93|52 a4','96 a8|53 10','92 67|84 1b','70 ba|59 13','46 03|72 18','a5 86|20 b9']},
+13:{step:10,play:8,r:['ba 68|7c 90','0c 8a|91 b2','65 13|27 48','10 9b|a2 c3','76 24|38 59','21 ac|b3 04','87 35|49 6a','32 b0|c4 15','98 46|5a 7b','43 c1|05 26','a9 57|6b 8c','54 02|16 37','cb 79|80 a1']},
+14:{step:18,play:16,r:['36 b5|17 0c','98 c2|d6 a4','30 9d|78 51','cb 45|09 6a','12 da|64 38','2a 75|c1 b3','20 4b|d8 97']},
+15:{step:8,play:7,r:['ed 40|5a 39','cb 2d|38 17','54 a6|b1 90','98 ea|05 d4','21 73|8d 6c','a9 0b|16 e5','32 84|9e 7d','65 b7|c2 a1','0e 51|6b 4a','dc 3e|49 28','ba 1c|27 06','87 d9|e4 c3','10 62|7c 5b','43 95|a0 8e','76 c8|d3 b2']},
+16:{step:13,play:11,r:['0a fe|6d 1b','b2 78|65 ce','f1 43|80 9d','0e 24|c5 8a','e3 7b|64 a9','17 5f|c9 d3','73 06|4a 82','fd 6e|12 b9','5b f4|ca 79','35 2d|8c 01']}};
+for(const c of Object.values(CAL))c.g=c.r.map(x=>x.split('|').map(m=>m.split(' ').map(t=>[...t].map(x=>parseInt(x,36)))));
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let db=null,ro=false,mode=9,built=0,cur=0,err='';
@@ -119,8 +144,8 @@ const clock=r=>{const t=910+r*CAL[mode].step;return Math.floor(t/60)+':'+String(
 function save(c,id,data,wait=350){const k=c+'/'+id;draft[k]=data;clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),wait);paint()}
 async function flush(k){
   if(busy[k]||!(k in draft))return;busy[k]=1;const d=draft[k];let ok=false;
-  try{await (d===null?db.doc(k).delete():db.doc(k).set(d));ok=true;if(err.startsWith('Modifica')||err.startsWith('Il database'))err=''}
-  catch(e){delete draft[k];if(e?.code==='denied')err='Il database ha rifiutato la modifica: controlla le regole di Firebase.';else err='Modifica non salvata: controlla la connessione e riprova.'}
+  try{await (d===null?db.doc(k).delete():db.doc(k).set(d));ok=true;if(err.startsWith('Modifica')||err.startsWith('Puoi'))err=''}
+  catch(e){delete draft[k];if(e?.code==='denied')err='Puoi seguire il torneo, ma non modificarlo.';else err='Modifica non salvata: controlla la connessione e riprova.'}
   busy[k]=0;
   if(ok){if(draft[k]===d){const [c,id]=k.split('/');if(d===null)delete store[c][id];else store[c][id]=d;delete draft[k]}else if(k in draft)flush(k)}
   paint()}
@@ -142,30 +167,31 @@ const court=(id,t)=>`<div class="court" data-id="${id}"><div class="in">${t.map(
 function build(){
   built=mode;const c=CAL[mode];
   $('rounds').innerHTML=c.g.map((r,i)=>{const u=r.flat(2),rest=[...Array(mode).keys()].filter(x=>!u.includes(x));
-    return `<div class="round card" id="r${i}"><div class="rh"><h3>Turno ${i+1}, ${clock(i)}</h3><b hidden>In corso</b><span>${rest.length>1?'Riposano':'Riposa'} ${rest.map(x=>`<span data-p="${x}"></span>`).join(' e ')}</span></div><div class="courts">${r.map((m,k)=>court(mid(i,k),m)).join('')}</div></div>`}).join('');
+    return `<div class="round card" id="r${i}"><div class="rh"><h3>Turno ${i+1}, ${clock(i)}</h3><b hidden>In corso</b><span>${rest.length>1?'Riposano':'Riposa'} ${rest.map(x=>`<span data-p="${x}"></span>`).join(', ')}</span></div><div class="courts">${r.map((m,k)=>court(mid(i,k),m)).join('')}</div></div>`}).join('');
   $('names').innerHTML=[...Array(mode).keys()].map(i=>`<label>${i+1}<input id="n${i}" maxlength="24" autocomplete="off" aria-label="Nome del giocatore ${i+1}"></label>`).join('');
   $('fcourt').innerHTML='';$('fcourt').dataset.t=''}
 function paint(){
-  const m=val('settings','main')?.mode;mode=m===10?10:9;if(built!==mode)build();
-  const c=CAL[mode],ok=can(),rk=table(),total=mode===9?18:20;
+  const m=val('settings','main')?.mode;mode=Object.hasOwn(CAL,m)?m:9;if(built!==mode)build();
+  const c=CAL[mode],ok=can(),rk=table(),total=c.r.length*2;
   const played=c.g.map((r,i)=>r.filter((_,k)=>{const x=score(mid(i,k));return x[0]+x[1]>0}).length),done=played.reduce((a,b)=>a+b,0);
   cur=played.findIndex(x=>x<2);
-  $('sub').textContent=`${mode} giocatori, ${mode} turni da ${c.play} minuti. Partite giocate: ${done} su ${total}.`;
-  $('pct').textContent=Math.round(done/total*100)+'%';$('bar').style.width=done/total*100+'%';
-  const first=rk.filter(x=>x.pos===1);$('lead').textContent=!done?'–':first.length>2?first.length+' a pari merito':first.map(x=>name(x.i)).join(' e ');$('leadp').textContent=done?rk[0].p+' game':'Nessun risultato';
-  $('go').hidden=cur<1;all('.round').forEach((e,i)=>e.querySelector('b').hidden=i!==cur);
+  $('sub').textContent=`${c.r.length} turni da ${c.play} minuti`;
+  $('pct').textContent=done+' su '+total;$('bar').style.width=done/total*100+'%';
+  const first=rk.filter(x=>x.pos===1);$('lead').textContent=!done?'–':first.length>2?first.length+' a pari merito':first.map(x=>name(x.i)).join(' e ');$('leadp').textContent=done?rk[0].p+' game':'';
+  $('go').hidden=cur<1;all('.round').forEach((e,i)=>{e.querySelector('b').hidden=i!==cur;e.classList.toggle('live',i===cur);e.classList.toggle('done',played[i]===2)});
   // finale
   const f=val('matches',fid()),t=Array.isArray(f?.t)&&f.t.length===4&&f.t.every(i=>Number.isInteger(i)&&i>=0&&i<mode)?f.t:null,q=t||rk.slice(0,4).map(x=>x.i);
   const key=q.join();if($('fcourt').dataset.t!==key){$('fcourt').dataset.t=key;$('fcourt').innerHTML=court(fid(),[[q[0],q[3]],[q[1],q[2]]])}
   $('fcourt').hidden=!t&&!done;$('lock').hidden=!t&&!done;
   const tie=rk[3].p===rk[4].p&&rk[3].d===rk[4].d&&rk[3].pos===rk[4].pos;
-  $('fnote').textContent=`Alle ${c.fin}, 1° e 4° contro 2° e 3°. `+(t?'Finalisti confermati.':!done?'I finalisti compaiono con i primi risultati.':done<total?'Se finisse ora:':'Turni finiti: conferma i finalisti per segnare il punteggio.')+(!t&&done&&tie?' Attenzione: c\'è parità per il quarto posto, decidete voi chi passa.':'');
-  $('lock').textContent=t?'Cambia finalisti':'Conferma i finalisti';$('lock').className=(t?'plain':'act')+' edit';
+  $('ftime').textContent='Finale, '+clock(c.r.length);$('final').hidden=!t&&!done;
+  $('fnote').textContent=!t&&done&&tie?'Parità per il quarto posto: decidete voi chi passa.':'';
+  $('lock').textContent=t?'Cambia':'Conferma finalisti';$('lock').className=(t?'plain':'act')+' edit';
   all('.court').forEach(e=>{const x=score(e.dataset.id),fin=e.dataset.id===fid();e.classList.toggle('ro',ro||fin&&!t);
     e.querySelectorAll('.side').forEach((s,k)=>{s.classList.toggle('win',x[k]>x[1-k]);s.querySelector('output').textContent=x[0]+x[1]||!(fin&&!t)?x[k]:'–';
       const b=s.querySelectorAll('button');b[0].disabled=!ok||!x[k];b[1].disabled=!ok||x[k]>=99})});
   all('[data-p]').forEach(e=>{const n=name(+e.dataset.p);if(e.textContent!==n)e.textContent=n});
-  $('rank').innerHTML=rk.map((x,i)=>`<tr class="${done&&i<4?'top':''}"><td><i>${done?x.pos:'–'}</i></td><td>${esc(name(x.i))}<div class="bar" style="width:${x.p/Math.max(1,rk[0].p)*100}%"></div></td><td>${x.p}</td><td>${x.d>0?'+':x.d<0?'−':''}${Math.abs(x.d)}</td><td>${x.n}</td></tr>`).join('');
+  $('rank').innerHTML=rk.map((x,i)=>`<tr class="${done&&i<4?'top':''} ${x.pos===1?'first':''}"><td><i>${done?x.pos:'–'}</i></td><td>${esc(name(x.i))}<div class="bar" style="width:${x.p/Math.max(1,rk[0].p)*100}%"></div></td><td>${x.p}</td><td>${x.d>0?'+':x.d<0?'−':''}${Math.abs(x.d)}</td><td>${x.n}</td></tr>`).join('');
   for(let i=0;i<mode;i++){const e=$('n'+i);e.disabled=!ok;e.placeholder='Giocatore '+(i+1);if(document.activeElement!==e){const n=val('players','p'+i)?.name;e.value=typeof n==='string'?n:''}}
   all('.edit').forEach(e=>{if(ro)e.hidden=true;else if(e.id!=='lock')e.hidden=false});
   all('.edit button,button.edit').forEach(b=>b.disabled=!ok);
@@ -184,10 +210,11 @@ $('v-turni').addEventListener('click',e=>{const b=e.target.closest('[data-d]');i
 $('lock').onclick=()=>{if(!can())return;const f=val('matches',fid());save('matches',fid(),f?.t?null:{t:table().slice(0,4).map(x=>x.i),a:0,b:0},0)};
 $('names').addEventListener('input',e=>{if(can())save('players','p'+e.target.id.slice(1),{name:e.target.value.slice(0,24)},600)});
 $('names').addEventListener('focusout',()=>setTimeout(paint));
+$('seg').innerHTML=Object.keys(CAL).map(n=>`<button class="plain" data-m="${n}">${n}</button>`).join('');
 all('[data-m]').forEach(b=>b.onclick=()=>{if(can()&&+b.dataset.m!==mode)save('settings','main',{mode:+b.dataset.m},0)});
 let arm=0;
 $('reset').onclick=()=>{if(!can())return;const b=$('reset');
-  if(!arm){b.textContent='Tocca ancora per cancellare tutto';arm=setTimeout(()=>{arm=0;b.textContent='Azzera risultati'},4000);return}
+  if(!arm){b.textContent='Tocca ancora per confermare';arm=setTimeout(()=>{arm=0;b.textContent='Azzera risultati'},4000);return}
   clearTimeout(arm);arm=0;b.textContent='Azzera risultati';
   const ids=new Set([...Object.keys(store.matches),...Object.keys(draft).filter(k=>k.startsWith('matches/')).map(k=>k.slice(8))]);
   for(const id of ids)if(id.startsWith(`m${mode}-`))save('matches',id,null,0)};
@@ -196,11 +223,16 @@ $('copy').onclick=async()=>{const b=$('copy');
   setTimeout(()=>b.textContent='Copia classifica',2000)};
 
 function start(){
-  db=self.torneoDB;const idle=db.shared?'':'I risultati restano solo su questo telefono: la condivisione dal vivo non è ancora attiva.';
-  err=db.shared?'Carico i dati del torneo…':idle;paint();view();
-  db.onStatus(ok=>{err=ok?idle:'Connessione assente: i dati potrebbero non essere aggiornati. Riprovo da solo.';paint()});
+  db=self.torneoDB;paint();view();
+  db.onStatus(x=>{ro=x.mode==='viewer';err=x.problem;$('sync').textContent=x.text;$('sync').className=x.problem||x.mode==='local'?'warn':'';
+    $('kin').hidden=x.mode==='owner';$('kout').hidden=x.mode!=='owner';paint()});
   for(const c of ['players','matches','settings'])db.collection(c).onSnapshot(s=>{
-    store[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready[c]=1;paint()})}
+    store[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready[c]=1;paint()});
+  $('sync').onclick=()=>db.refresh();
+  $('kform').onsubmit=async e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;
+    $('kgo').disabled=true;$('kmsg').textContent='Controllo la chiave…';const m=await db.connect(k);
+    $('kgo').disabled=false;$('kmsg').textContent=m;$('key').value=''};
+  $('koff').onclick=()=>{$('kmsg').textContent=db.disconnect()?'':'Ci sono modifiche non ancora inviate: aspetta che siano salvate.'}}
 start();
 }
 </script></body></html>

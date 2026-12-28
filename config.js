@@ -1,4 +1,9 @@
-// Indirizzo del Realtime Database di Firebase, ad esempio:
-// "https://nome-progetto-default-rtdb.europe-west1.firebasedatabase.app"
-// Se resta vuoto, i risultati si salvano solo sul telefono di chi li inserisce.
-window.TORNEO_DB_URL = "";
+// Dove si trova il file con nomi e risultati.
+// Non scrivere MAI qui la chiave di accesso: si inserisce dalla pagina e resta sul telefono.
+window.TORNEO = {
+  repo: "PadelLeague/torneo",
+  branch: "dati",
+  file: "risultati.json",
+  api: "https://api.github.com",
+  raw: "https://raw.githubusercontent.com",
+};

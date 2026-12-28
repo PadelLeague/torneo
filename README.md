@@ -1,25 +1,24 @@
 # Torneo a coppie
 
-Tabellone per 9 o 10 giocatori su due campi: le coppie ruotano a ogni turno, si segnano i game e la classifica individuale si aggiorna da sola. I nomi si cambiano dalla pagina, nella sezione Nomi.
+Tabellone da 8 a 16 giocatori su due campi: le coppie ruotano a ogni turno, si segnano i game e la classifica individuale si aggiorna da sola. I nomi si cambiano dalla pagina, nella sezione Nomi.
 
 ## Pubblicare la pagina
 
 Su GitHub: **Settings → Pages → Deploy from a branch → main, / (root) → Save**. Dopo un minuto o due la pagina è su <https://padelleague.github.io/torneo/>.
 
-## Condividere i risultati dal vivo
+## Salvare i risultati
 
-Senza questo passaggio i risultati restano sul telefono di chi li inserisce.
+Nomi e punteggi stanno nel file `risultati.json` del ramo `dati`. Chi segna i punti collega il proprio telefono una volta sola:
 
-1. Su <https://console.firebase.google.com> crea un progetto (Analytics non serve).
-2. Apri **Realtime Database**, crea il database in Europa, in modalità bloccata.
-3. Nella scheda **Regole** incolla il contenuto di `regole-firebase.json` e pubblica.
-4. Copia l'indirizzo del database in `config.js`.
+1. Crea un [fine-grained token](https://github.com/settings/personal-access-tokens/new) valido solo per questa repository, con permesso **Contents: Read and write** e scadenza breve.
+2. Apri la pagina, sezione **Nomi → Chi segna i punti**, incolla la chiave e premi **Collega**.
 
-Con queste regole chiunque abbia il link può vedere e modificare nomi e risultati. Usa solo nomi o soprannomi.
+La chiave resta nel browser di quel telefono. Non va scritta nei file della repository né condivisa.
+
+Chi apre il link senza chiave vede i risultati in sola lettura, anche con qualche minuto di ritardo. Nomi e punteggi sono pubblici e restano nella cronologia: meglio usare soprannomi.
 
 ## File
 
 - `index.html`: pagina, calendari e classifica
-- `dati.js`: salvataggio e aggiornamento dal vivo
-- `config.js`: indirizzo del database
-- `regole-firebase.json`: regole di accesso
+- `dati.js`: lettura e salvataggio su GitHub
+- `config.js`: repository, ramo e nome del file
